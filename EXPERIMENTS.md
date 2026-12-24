@@ -1,6 +1,6 @@
 # Experimental protocol
 
-Status 2026-12-24 · CPU implementation and exploratory pilot. See the ledger for completed runs. Numerical settings below are starting design choices. Freeze revisions before inspecting confirmatory outcomes.
+This ledger records the initial protocol, completed CPU simulations, independent replications, and held-out trace analysis. The initial protocol describes starting design choices. Later entries record the settings used for each completed run.
 
 ## E0 · Reference reproduction gates
 
@@ -299,3 +299,7 @@ The primary shuffle reference interval was [36.70%, 39.32%]. Project and user in
 The separate simulated controller check used fresh seeds 900–919 and the informative-task setting. At 300-second forecast correlation, causal shrinkage raised completions **0.92%** [0.60%, 1.25%] and reduced P95 first-dispatch wait by **63 s** [44, 83 s] versus raw forecasts. Fixed shrinkage did better, **+1.29%** [0.99%, 1.60%] and **−84 s** [−106, −65]. Directly versus fixed, causal shrinkage completed **0.36% fewer** sessions [0.19%, 0.58% fewer] and had **21 s higher** P95 wait [10, 34]. Causal shrinkage modified a mean of 1,653 forecasts in the correlated runs and 39 with independent ordering, out of 2,113 per run. Its improvement over raw forecasts was unresolved under independent ordering. Fixed shrinkage still helped with independent ordering. Neither controller established a completion improvement versus the tuned count cap. These experiments support the timestamped trace timing signal and the simulated utility of a simple prior, while the tested adaptive detector brought no advantage over fixed shrinkage.
 
 The simulation summary is in `results/fork-admission-adaptive/manifest.json` and the comparison graphic is `results/trace-and-controller.png`. The targeted test subset passed 44 tests.
+
+## Figures for sharing
+
+The [figure guide](figures/README.md) provides the frozen-policy admission comparison, the independent burst-recovery replication, and the TraceLab shuffle comparison. Each caption identifies its evidence source, the comparison unit, and the meaning of any error bars.

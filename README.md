@@ -6,9 +6,21 @@ This project studies how shared prefixes and session admission affect throughput
 
 | Experiment | Finding |
 | --- | --- |
-| Prefix recurrence and burst recovery | In an independent CPU replication, clustering visits to the same prefix family reduced post-burst non-recovery from 67% to 57% across 20 seeds and five burst sizes. [Replication](EXPERIMENTS.md#independent-h1-replication-results) |
-| Shared-prefix session admission | Under strong sharing, counting shared roots once produced 5.05% more completed sessions and 14.66% shorter P95 first-dispatch wait among dispatched sessions than matched additive reservations. The completion gain was 0.40% under weak sharing, and the tuned count cap remained competitive. [Frozen-policy evaluation](EXPERIMENTS.md#frozen-policy-transfer-results) |
+| Prefix recurrence and burst recovery | In an independent CPU replication, grouping visits to the same prefix family reduced non-recovery at 8,700 s from 67% to 57% across 20 seeds and five burst sizes. The paired 95% interval was a reduction of 3–19 percentage points. [Replication](EXPERIMENTS.md#independent-h1-replication-results) |
+| Shared-prefix session admission | Under strong sharing, counting shared roots once increased completed sessions by **5.05%** (95% interval 4.54–5.54%) versus matched additive reservations and **0.37%** (−0.47% to +1.46%) versus a tuned count cap. The count-cap advantage remains unresolved. The gain over additive fell to 0.40% under weak sharing. [Frozen-policy evaluation](EXPERIMENTS.md#frozen-policy-transfer-results) |
 | Forecast error timing | In TraceLab, both nearby sessions were underpredicted in 42.73% of eligible pairs versus 37.98% under the matched shuffle. In a separate CPU experiment, clustering forecasts with identical marginal errors reduced completions. The trace identifies client-side timing, with replica placement and shared KV unverified. [Trace and controller results](EXPERIMENTS.md#tracelab-timing-and-causal-controller-results) |
+
+## Figures
+
+![CPU simulation comparing union admission with additive and count baselines across four overlap conditions](figures/admission.png)
+
+Both baselines use the same arrival traces as the union gate. Error bars show paired 95% seed-bootstrap intervals over 20 seeds per scenario.
+
+![CPU simulation comparing non-recovery for spread and clustered prefix visits across five burst sizes](figures/recovery.png)
+
+Points are descriptive rates at each burst size. The aggregate interval resamples whole seeds so the five burst sizes for a seed stay together.
+
+See the [figure guide](figures/README.md) for the trace panel, captions, and commands to regenerate all three figures.
 
 ## Research workspace
 
@@ -22,26 +34,24 @@ This project studies how shared prefixes and session admission affect throughput
 
 ## Reproduce the main experiments
 
-The [fork README](https://github.com/TheLucasSosa/prefix-cache-thrashing/blob/a69590ca32844503186d0cc9adf77477b48e9341/README.md) has the exact experiment commands. Run them from `upstream-fork/` after installing the project dependencies:
+The experiment code is published on the [GitHub fork's research branch](https://github.com/TheLucasSosa/prefix-cache-thrashing/tree/shared-prefix-research). Reproduce the research from [commit `a69590c`](https://github.com/TheLucasSosa/prefix-cache-thrashing/commit/a69590ca32844503186d0cc9adf77477b48e9341). The upstream baseline is `8c5f5c7fbfcc2dc28caab9967c435c966eed1704`.
 
-```sh
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements.txt
-python -m pip install PyYAML==6.0.5 scipy==1.18.1 pandas==3.1.2
-cd upstream-fork
-PYTHONPATH=src:experiments:. python -m pytest -q tests/test_shared_prefix.py tests/test_shared_prefix_sweep.py tests/test_shared_prefix_stress.py tests/test_eviction.py
-```
-
-The experiment code is published on the [GitHub fork's research branch](https://github.com/TheLucasSosa/prefix-cache-thrashing/tree/shared-prefix-research). Reproduce the research from [commit `a69590c`](https://github.com/TheLucasSosa/prefix-cache-thrashing/commit/a69590ca32844503186d0cc9adf77477b48e9341). The upstream baseline is `8c5f5c7fbfcc2dc28caab9967c435c966eed1704`. The experiment ledger records settings and artifact paths for completed runs.
-
-To recreate the research checkout at the published revision:
+From a fresh clone of this workspace, use Python 3.14.8 and run:
 
 ```sh
 git clone --branch shared-prefix-research https://github.com/TheLucasSosa/prefix-cache-thrashing.git upstream-fork
 git -C upstream-fork remote add upstream https://github.com/AkshatValse/prefix-cache-thrashing.git
 git -C upstream-fork checkout --detach a69590ca32844503186d0cc9adf77477b48e9341
+
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m pip install PyYAML==6.0.5 scipy==1.18.1 pandas==3.1.2 aiohttp==3.14.5
+cd upstream-fork
+PYTHONPATH=src:experiments:. python -m pytest -q tests/test_shared_prefix.py tests/test_shared_prefix_sweep.py tests/test_shared_prefix_stress.py tests/test_eviction.py
 ```
+
+The [fork README](https://github.com/TheLucasSosa/prefix-cache-thrashing/blob/a69590ca32844503186d0cc9adf77477b48e9341/README.md) lists experiment commands. The experiment ledger records settings and artifact paths. The published figures can be regenerated from the compact aggregate summary in this repository.
 
 ## Reference prototype
 

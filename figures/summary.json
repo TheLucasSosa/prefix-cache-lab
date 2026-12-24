@@ -1,0 +1,167 @@
+{
+  "admission": {
+    "source": "results/fork-admission-transfer/manifest.json",
+    "scenarios": [
+      {
+        "label": "Strong overlap",
+        "additive": {
+          "mean": 5.049226994568716,
+          "interval": [
+            4.534691944242829,
+            5.536386391735903
+          ],
+          "n": 20
+        },
+        "count": {
+          "mean": 0.3729168841238139,
+          "interval": [
+            -0.4690844165010406,
+            1.4560777462398387
+          ],
+          "n": 20
+        }
+      },
+      {
+        "label": "Weak overlap",
+        "additive": {
+          "mean": 0.40147377196449563,
+          "interval": [
+            0.32278585778548896,
+            0.4823995126516291
+          ],
+          "n": 20
+        },
+        "count": {
+          "mean": 1.0565847795855243,
+          "interval": [
+            -0.306254867905848,
+            2.478928108230649
+          ],
+          "n": 20
+        }
+      },
+      {
+        "label": "Strong → weak",
+        "additive": {
+          "mean": 3.0390588429520804,
+          "interval": [
+            2.7857755231426857,
+            3.2898785089752574
+          ],
+          "n": 20
+        },
+        "count": {
+          "mean": 0.8446204827440557,
+          "interval": [
+            -0.39692834531076016,
+            2.2336369216352856
+          ],
+          "n": 20
+        }
+      },
+      {
+        "label": "Weak → strong",
+        "additive": {
+          "mean": 2.8776548848199925,
+          "interval": [
+            2.6827749706632886,
+            3.0611921544899117
+          ],
+          "n": 20
+        },
+        "count": {
+          "mean": 0.9743919525989876,
+          "interval": [
+            -0.2337202176556915,
+            2.3769103575503467
+          ],
+          "n": 20
+        }
+      }
+    ]
+  },
+  "recovery": {
+    "source": "results/fork-h1-replication/summary.json",
+    "by_burst": [
+      {
+        "burst": 50,
+        "pairs": 20,
+        "spread": 9,
+        "clustered": 6
+      },
+      {
+        "burst": 55,
+        "pairs": 20,
+        "spread": 12,
+        "clustered": 10
+      },
+      {
+        "burst": 60,
+        "pairs": 20,
+        "spread": 14,
+        "clustered": 10
+      },
+      {
+        "burst": 65,
+        "pairs": 20,
+        "spread": 16,
+        "clustered": 15
+      },
+      {
+        "burst": 70,
+        "pairs": 20,
+        "spread": 16,
+        "clustered": 16
+      }
+    ],
+    "aggregate": {
+      "difference": 0.1,
+      "seeds": 20,
+      "pairs": 100,
+      "excluded": 0,
+      "seed_bootstrap_interval": [
+        0.030000000000000006,
+        0.19
+      ]
+    }
+  },
+  "trace": {
+    "sources": [
+      "results/tracelab-error-timing.json",
+      "results/tracelab-error-timing-project.json",
+      "results/tracelab-error-timing-user.json"
+    ],
+    "references": [
+      {
+        "label": "Primary shuffle",
+        "pairs": 1760,
+        "observed": 0.42727272727272725,
+        "permutation_mean": 0.37978977272727277,
+        "permutation_reference_interval": [
+          0.36703125000000003,
+          0.39319602272727266
+        ]
+      },
+      {
+        "label": "Shuffle within project",
+        "pairs": 1760,
+        "observed": 0.42727272727272725,
+        "permutation_mean": 0.4001113636363636,
+        "permutation_reference_interval": [
+          0.38920454545454547,
+          0.4107954545454545
+        ]
+      },
+      {
+        "label": "Shuffle within user",
+        "pairs": 1760,
+        "observed": 0.42727272727272725,
+        "permutation_mean": 0.4012028409090909,
+        "permutation_reference_interval": [
+          0.38977272727272727,
+          0.4119318181818182
+        ]
+      }
+    ]
+  }
+}
