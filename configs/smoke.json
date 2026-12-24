@@ -1,0 +1,16 @@
+{
+  "horizon": 300,
+  "workload": {
+    "seed": 100,
+    "rate": 0.45,
+    "family_depths": [0, 16, 32, 48],
+    "variable_growth": true,
+    "burst": [100, 20, 25]
+  },
+  "engine": {
+    "capacity": 800,
+    "mode": "union",
+    "limit": 720,
+    "window": 10
+  }
+}
