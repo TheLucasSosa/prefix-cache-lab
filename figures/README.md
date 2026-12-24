@@ -29,3 +29,5 @@ MPLBACKEND=Agg python scripts/plot_selected_results.py
 ```
 
 The script uses [summary.json](summary.json), which records the aggregate values and the original result file paths. It needs neither raw simulation logs nor the TraceLab download to redraw the figures.
+
+The [evidence bundle](../evidence/README.md) lets you audit the values behind the figures. See the [content license](../LICENSE-CONTENT.md) for reuse and TraceLab attribution.

@@ -20,7 +20,7 @@ Both baselines use the same arrival traces as the union gate. Error bars show pa
 
 Points are descriptive rates at each burst size. The aggregate interval resamples whole seeds so the five burst sizes for a seed stay together.
 
-See the [figure guide](figures/README.md) for the trace panel, captions, and commands to regenerate all three figures.
+See the [figure guide](figures/README.md) for the trace panel and captions. The [audit bundle](evidence/README.md) contains per-seed simulator outcomes, aggregate trace statistics, and the commands to recompute the headline results.
 
 ## Research workspace
 
@@ -30,6 +30,7 @@ See the [figure guide](figures/README.md) for the trace panel, captions, and com
 | `upstream-fork/` | Separate Git checkout for the calibrated simulator, shared-cache implementation, held-out experiments, and TraceLab analysis. |
 | [kvsim/](kvsim/), [tests/](tests/), [configs/smoke.json](configs/smoke.json) | Small serialized reference prototype, deterministic tests, and one runnable config. |
 | [scripts/](scripts/) | Private-cache reference comparison and the early prototype pilot. |
+| [evidence/](evidence/), [figures/](figures/) | Compact audit inputs and shareable plots. |
 | `results/` | Generated manifests, plots, and raw simulation outputs. The workspace ignores this directory and the nested checkout. |
 
 ## Reproduce the main experiments
@@ -77,3 +78,7 @@ PYTHONPATH=. python scripts/pilot_h1.py results/h1
 ```
 
 The prototype matched the hit-loss pattern in the 18 reference cases but overestimated unfinished sessions after an ungated burst. See the [multi-seed validation](EXPERIMENTS.md#reference-validation-across-rates-and-seeds--2026-12-24) for the comparison.
+
+## License
+
+Original code is [MIT licensed](LICENSE). Original research text, figures, and summaries are [CC BY 4.0](LICENSE-CONTENT.md). The content license also credits the TraceLab dataset.

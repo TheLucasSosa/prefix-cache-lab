@@ -1,0 +1,220 @@
+{
+  "primary": {
+    "source": "https://github.com/uw-syfi/TraceLab/releases/tag/v0.0.2",
+    "source_sha256": "11ce51ec0a25e3d1d95b025bca2f7d1647e47571eb7cc968acd5fc64d4b4fb65",
+    "rounds": 665453,
+    "horizon_seconds": 1800,
+    "adjacent_start_seconds": 300,
+    "permutations": 2000,
+    "exchangeable_observations": 2913,
+    "exclusions": {
+      "claude": {
+        "sessions_with_timed_positive_input": 5303,
+        "missing_round_zero": 0,
+        "right_edge": 2
+      },
+      "codex": {
+        "sessions_with_timed_positive_input": 2738,
+        "missing_round_zero": 84,
+        "right_edge": 7
+      }
+    },
+    "provider_metrics": {
+      "claude": {
+        "training": 3180,
+        "held_out": 2121,
+        "pairs": 1306,
+        "underprediction_fraction": 0.6482791136256483,
+        "mae_tokens": 38644.91749174918
+      },
+      "codex": {
+        "training": 1588,
+        "held_out": 1059,
+        "pairs": 454,
+        "underprediction_fraction": 0.36827195467422097,
+        "mae_tokens": 39872.93767705382
+      }
+    },
+    "effects": {
+      "pooled": {
+        "pairs": 1760,
+        "observed": 0.42727272727272725,
+        "permutation_mean": 0.37978977272727277,
+        "excess_percentage_points": 4.748295454545448,
+        "permutation_reference_interval": [
+          0.36703125000000003,
+          0.39319602272727266
+        ],
+        "one_sided_p": 0.0004997501249375312
+      },
+      "claude": {
+        "pairs": 1306,
+        "observed": 0.503062787136294,
+        "permutation_mean": 0.45067151607963246,
+        "excess_percentage_points": 5.239127105666158,
+        "permutation_reference_interval": [
+          0.43568147013782543,
+          0.4663093415007657
+        ],
+        "one_sided_p": 0.0004997501249375312
+      },
+      "codex": {
+        "pairs": 454,
+        "observed": 0.2092511013215859,
+        "permutation_mean": 0.17588766519823787,
+        "excess_percentage_points": 3.3363436123348023,
+        "permutation_reference_interval": [
+          0.15198237885462554,
+          0.20044052863436124
+        ],
+        "one_sided_p": 0.0069965017491254375
+      }
+    }
+  },
+  "within_project": {
+    "source": "https://github.com/uw-syfi/TraceLab/releases/tag/v0.0.2",
+    "source_sha256": "11ce51ec0a25e3d1d95b025bca2f7d1647e47571eb7cc968acd5fc64d4b4fb65",
+    "rounds": 665453,
+    "horizon_seconds": 1800,
+    "adjacent_start_seconds": 300,
+    "permutations": 2000,
+    "extra_stratification": "project",
+    "exchangeable_observations": 2062,
+    "exclusions": {
+      "claude": {
+        "sessions_with_timed_positive_input": 5303,
+        "missing_round_zero": 0,
+        "right_edge": 2
+      },
+      "codex": {
+        "sessions_with_timed_positive_input": 2738,
+        "missing_round_zero": 84,
+        "right_edge": 7
+      }
+    },
+    "provider_metrics": {
+      "claude": {
+        "training": 3180,
+        "held_out": 2121,
+        "pairs": 1306,
+        "underprediction_fraction": 0.6482791136256483,
+        "mae_tokens": 38644.91749174918
+      },
+      "codex": {
+        "training": 1588,
+        "held_out": 1059,
+        "pairs": 454,
+        "underprediction_fraction": 0.36827195467422097,
+        "mae_tokens": 39872.93767705382
+      }
+    },
+    "effects": {
+      "pooled": {
+        "pairs": 1760,
+        "observed": 0.42727272727272725,
+        "permutation_mean": 0.4001113636363636,
+        "excess_percentage_points": 2.7161363636363625,
+        "permutation_reference_interval": [
+          0.38920454545454547,
+          0.4107954545454545
+        ],
+        "one_sided_p": 0.0004997501249375312
+      },
+      "claude": {
+        "pairs": 1306,
+        "observed": 0.503062787136294,
+        "permutation_mean": 0.47815505359877486,
+        "excess_percentage_points": 2.4907733537519183,
+        "permutation_reference_interval": [
+          0.4663093415007657,
+          0.4892802450229709
+        ],
+        "one_sided_p": 0.0004997501249375312
+      },
+      "codex": {
+        "pairs": 454,
+        "observed": 0.2092511013215859,
+        "permutation_mean": 0.1756068281938326,
+        "excess_percentage_points": 3.3644273127753284,
+        "permutation_reference_interval": [
+          0.15198237885462554,
+          0.20044052863436124
+        ],
+        "one_sided_p": 0.0034982508745627187
+      }
+    }
+  },
+  "within_user": {
+    "source": "https://github.com/uw-syfi/TraceLab/releases/tag/v0.0.2",
+    "source_sha256": "11ce51ec0a25e3d1d95b025bca2f7d1647e47571eb7cc968acd5fc64d4b4fb65",
+    "rounds": 665453,
+    "horizon_seconds": 1800,
+    "adjacent_start_seconds": 300,
+    "permutations": 2000,
+    "extra_stratification": "user",
+    "exchangeable_observations": 2136,
+    "exclusions": {
+      "claude": {
+        "sessions_with_timed_positive_input": 5303,
+        "missing_round_zero": 0,
+        "right_edge": 2
+      },
+      "codex": {
+        "sessions_with_timed_positive_input": 2738,
+        "missing_round_zero": 84,
+        "right_edge": 7
+      }
+    },
+    "provider_metrics": {
+      "claude": {
+        "training": 3180,
+        "held_out": 2121,
+        "pairs": 1306,
+        "underprediction_fraction": 0.6482791136256483,
+        "mae_tokens": 38644.91749174918
+      },
+      "codex": {
+        "training": 1588,
+        "held_out": 1059,
+        "pairs": 454,
+        "underprediction_fraction": 0.36827195467422097,
+        "mae_tokens": 39872.93767705382
+      }
+    },
+    "effects": {
+      "pooled": {
+        "pairs": 1760,
+        "observed": 0.42727272727272725,
+        "permutation_mean": 0.4012028409090909,
+        "excess_percentage_points": 2.606988636363633,
+        "permutation_reference_interval": [
+          0.38977272727272727,
+          0.4119318181818182
+        ],
+        "one_sided_p": 0.0004997501249375312
+      },
+      "claude": {
+        "pairs": 1306,
+        "observed": 0.503062787136294,
+        "permutation_mean": 0.4793464777947933,
+        "excess_percentage_points": 2.371630934150076,
+        "permutation_reference_interval": [
+          0.4670750382848392,
+          0.49157733537519144
+        ],
+        "one_sided_p": 0.0004997501249375312
+      },
+      "codex": {
+        "pairs": 454,
+        "observed": 0.2092511013215859,
+        "permutation_mean": 0.17641079295154186,
+        "excess_percentage_points": 3.2840308370044036,
+        "permutation_reference_interval": [
+          0.15198237885462554,
+          0.19823788546255505
+        ],
+        "one_sided_p": 0.00399800099950025
+      }
+    }
+  }
+}
