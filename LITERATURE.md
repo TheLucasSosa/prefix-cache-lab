@@ -1,6 +1,6 @@
 # Literature review · 2026-12-24
 
-Reviewed the versioned arXiv records and relevant HTML sections for the six seed papers. Searched for shared-prefix KV admission and thrashing, marginal block allocation, and session admission with cache budgets. Followed references and related search hits for metastability, scheduling, and workload evidence. This is a targeted review and the artifacts have yet to be executed.
+Reviewed the versioned arXiv records and relevant HTML sections for the six seed papers. Searched for shared-prefix KV admission and thrashing, marginal block allocation, and session admission with cache budgets. Followed references and related search hits for metastability, scheduling, and workload evidence. This is a targeted literature review. The [experiment ledger](EXPERIMENTS.md) records the reference runs and TraceLab analyses completed since the review.
 
 | Work | Established result or mechanism | Implication |
 | --- | --- | --- |
